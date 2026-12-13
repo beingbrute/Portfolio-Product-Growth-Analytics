@@ -1,0 +1,3 @@
+test_id,variant,subject_line,emails_delivered,opens,clicks,signups
+subject_line_oct20,A,"Your portfolio, ready in 5 minutes",5020,1209,126,41
+subject_line_oct20,B,Recruiters are looking. Is your portfolio live?,4985,1335,149,52
