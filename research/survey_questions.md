@@ -110,3 +110,10 @@ Description: "Optional. Only used to contact you for this one call, then deleted
 - Q13: top features ranked by count.
 - Compare survey price range with Foliomate's India price (Rs 199 -> Rs 299) and with competitor prices (competitor matrix).
 - Q14 emails: stored only in the Google Sheet, never committed to GitHub; deleted after Module E.
+
+## Cleaning rules and expectations for Q8-Q11 (added 13 Dec 2026, before any responses were read)
+- Expected rough ranges (from competitor prices Rs 140-810/month and a mostly student / fresher audience): Q8 Rs 10-50, Q9 Rs 50-150, Q10 Rs 200-400, Q11 Rs 400-800 typical.
+- A response whose four prices do not rise (Q8 <= Q9 <= Q10 <= Q11) is left out of the price analysis; its other answers are kept.
+- Any price above Rs 5,000/month is flagged and left out of the price analysis (likely a typo or a yearly price).
+- All-zero answers are kept (a real "free only" answer); check they match Q12.
+- Report medians, not means.
