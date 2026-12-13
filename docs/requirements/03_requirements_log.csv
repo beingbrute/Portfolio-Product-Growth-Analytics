@@ -1,0 +1,18 @@
+req_id,title,type,source_finding,evidence,priority,owner_role,status,user_story,test_cases,date_raised,decision_notes
+R1,Find cause of Android upload failures from 1 Oct 2026,Fix,Android upload break (Module C),"F06: Android upload success 94% -> 51%; F08: 100% on 30 Sep, 46.2% on 1 Oct",Must,Engineering,Proposed,US1,TC01,13 Dec 2026,Needs the 1 Oct release log
+R2,Android upload success back to 93%+,Fix,Android upload break (Module C),F06,Must,Engineering,Proposed,US1,"TC01, TC02, TC03",13 Dec 2026,Measured over 7 days after release
+R3,Clear error message and Try again on failed upload,Feature,Android upload break (Module C),"F09: publish 37-40% after a failed upload vs 83-88% after success",Must,Product / Engineering,Proposed,US2,"TC04, TC05, TC06",13 Dec 2026,
+R4,Keep draft content when an upload fails,Feature,Android upload break (Module C),F09,Must,Engineering,Proposed,US3,"TC07, TC08",13 Dec 2026,
+R5,Log failure_reason and app_version on photo_upload_failed,Tracking,Analysis gap (Module C),Could see uploads fail but not why,Should,Engineering / Analytics,Proposed,US4,"TC09, TC10",13 Dec 2026,
+R6,Daily upload success by platform,Monitoring,Bug went unnoticed for ~2 months,F06/F08,Must,Analytics,Proposed,US5,TC11,13 Dec 2026,
+R7,Alert when a platform is below 85% on a day with 50+ uploads,Monitoring,Bug went unnoticed for ~2 months,F06/F08,Must,Analytics,Proposed,US5,"TC11, TC12",13 Dec 2026,Threshold to review after 30 days
+R8,Alert shows platform rate 14-day average and top failing app version,Monitoring,Bug went unnoticed for ~2 months,,Should,Analytics,Proposed,US5,TC13,13 Dec 2026,
+R9,Upload success by platform in weekly dashboard,Reporting,Slow declines not caught by daily alert,,Should,Analytics,Proposed,US6,TC14,13 Dec 2026,Build in Module H
+R10,Win-back email to users who failed an upload and never published,Growth,Android upload break (Module C),About 120 fewer published portfolios a month while bug is live,Could,Marketing,Proposed,US7,"TC15, TC16",13 Dec 2026,
+R11,Test India monthly price Rs 249 vs Rs 299,Pricing test,India price rise (Module C),"R02: India monthly churn 5.7% -> 17.4%; R04: India paid % of publishers 10.4% -> 7.2%",Should,Product / Analytics,Proposed,,,13 Dec 2026,Wait for survey price range (Module F) before setting test prices
+R12,Promote the India annual plan (Rs 1799) at checkout,Pricing,India price rise (Module C) + competitor matrix (Module F),Annual ~Rs 150/mo is close to Carrd (~Rs 140/mo),Should,Product / Marketing,Proposed,,,13 Dec 2026,
+R13,Cut paid LinkedIn spend and move budget to email and referral,Marketing,Channel CAC (Module D),"M03: LinkedIn CAC $734, payback 141 months; email CAC $8.82, payback 1.7 months",Must,Marketing,Proposed,,,13 Dec 2026,Holds under first and last touch (M06)
+R14,Fix the template step for social sign-ups before more social spend,Product,Social channel (Module C/D),"Social: 50.2% reach template step, 27.5% publish; CAC $235",Should,Product,Proposed,,,13 Dec 2026,Needs user research (Module E)
+R15,Test a referral programme,Growth,Referral users retain and pay best (Module C/D),"R06: week-4 retention 15.3%; paid 12.2% of publishers",Could,Marketing,Proposed,,,13 Dec 2026,
+R16,Decide A/B test metric and sample size before each test,Process,Email A/B test (Module D),"Sign-ups needed ~28,000 per variant; test had ~5,000",Must,Analytics,Proposed,,,13 Dec 2026,See process improvement doc
+R17,Check campaign table totals against user table every week,Data quality,Attribution bug (Module D),M00 difference was up to 1047 users before fix,Should,Analytics,Proposed,,,13 Dec 2026,
