@@ -336,6 +336,26 @@ events.insert(0, "event_id", [f"E{i:08d}" for i in range(1, len(events) + 1)])
 
 # ---------------------------------------------------------------- 6. marketing
 camp_rows = []
+
+# A sign-up can only come from a campaign that was live on its sign-up day.
+# (Fix found in Module D: the first version picked a campaign at random, so some
+# users were credited to campaigns that had not started or had already ended.)
+# A separate random stream is used so every other table stays exactly the same.
+rng_c = np.random.default_rng(SEED + 1)
+def live_campaign(ch, ts):
+    d = ts.normalize()
+    if ch == "linkedin":
+        return "li_jobseekers_q3" if d < pd.Timestamp("2026-10-01") else "li_freshers_q4"
+    if ch == "social":
+        return "ig_reels_portfolio" if d < pd.Timestamp("2026-07-15") else rng_c.choice(["ig_reels_portfolio", "fb_templates"])
+    if ch == "email":
+        in_window = pd.Timestamp("2026-10-06") <= d <= pd.Timestamp("2026-10-12")
+        return "reactivation_oct" if in_window and rng_c.random() < 0.5 else "newsletter_weekly"
+    return ""
+users["first_touch_campaign"] = [live_campaign(ch, ts) if camp != "" else ""
+                                 for ch, ts, camp in zip(users["first_touch_channel"], users["signup_ts"],
+                                                         users["first_touch_campaign"])]
+
 signups_by = users[users["first_touch_campaign"] != ""].assign(
     d=lambda x: x["signup_ts"].dt.normalize()).groupby(["d", "first_touch_campaign"]).size()
 CAMP_INFO = {  # channel, cost per click USD, CTR, live from, live to
